@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de 1RM: Descubra sua Carga Máxima | FitCalc</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-32x32.png" type="image/png">
+  <meta name="description" content="Calcule sua carga máxima (1RM) a partir do peso e das repetições que você já faz. Veja também a porcentagem da carga para cada número de repetições.">
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap)" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Fit<span>Calc</span></a>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#calculadoras" aria-current="true">Calculadoras</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Você está aqui">
+      <a href="index.html">Início</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Carga máxima (1RM)</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Calculadora de 1RM</h1>
+      <p>Descubra qual é a sua carga máxima em uma repetição, sem precisar testar até a falha.</p>
+    </section>
+
+    <section class="calc card">
+      <form id="form-rm" class="form" novalidate>
+        <div class="field">
+          <label for="peso">Peso levantado (kg)</label>
+          <input type="number" id="peso" inputmode="decimal" min="1" max="500" step="0.5" placeholder="Ex: 80" required>
+        </div>
+        <div class="field">
+          <label for="repeticoes">Repetições feitas</label>
+          <input type="number" id="repeticoes" inputmode="numeric" min="1" max="15" placeholder="Ex: 8" required>
+        </div>
+        <button type="submit" class="btn">Calcular 1RM</button>
+      </form>
+
+      <p id="erro" class="error" role="alert"></p>
+
+      <div id="resultado" class="result" aria-live="polite" hidden>
+        <p class="result__label">Sua carga máxima estimada</p>
+        <p class="result__value"><span id="rm-valor"></span> <small>kg</small></p>
+        <p class="result__note" id="rm-nota"></p>
+
+        <table class="table">
+          <caption class="table__caption">Peso para cada número de repetições</caption>
+          <thead>
+            <tr>
+              <th scope="col">Repetições</th>
+              <th scope="col">% do 1RM</th>
+              <th scope="col">Peso</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-repeticoes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content">
+      <h2>O que é o 1RM?</h2>
+      <p>1RM significa <strong>uma repetição máxima</strong>: o peso mais alto que você consegue levantar uma única vez, com boa técnica. É a referência para montar treinos, porque as faixas de repetições são definidas em porcentagem dele.</p>
+      <p>Testar o 1RM de verdade é arriscado e cansa o corpo. Por isso usamos fórmulas que estimam esse valor a partir de uma série que você já faz normalmente na academia.</p>
+
+      <h2>Como usar no treino</h2>
+      <p>Para <strong>força</strong>, o trabalho costuma ficar entre 85% e 95% do 1RM (1 a 5 repetições). Para <strong>hipertrofia</strong>, entre 67% e 85% (6 a 12 repetições). Para <strong>resistência muscular</strong>, abaixo de 67% (mais de 12 repetições).</p>
+
+      <h2>Como funciona o cálculo</h2>
+      <p>Usamos a fórmula de Epley, uma das mais usadas no treinamento de força: peso × (1 + repetições ÷ 30). Ela é mais confiável quando as repetições ficam entre 1 e 10. Acima de 15, a estimativa perde precisão, e é por isso que o campo aceita no máximo 15 repetições.</p>
+
+      <p><strong>Importante:</strong> são valores estimados. Aumente a carga aos poucos e treine sempre com alguém por perto nas séries mais pesadas.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__marca">
+        <a href="index.html" class="logo">Fit<span>Calc</span></a>
+        <p>Calculadoras fitness gratuitas para você treinar com números na mão.</p>
+      </div>
+      <nav class="footer__links" aria-label="Links do rodapé">
+        <a href="index.html">Início</a>
+        <a href="index.html#calculadoras">Calculadoras</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+      </nav>
+    </div>
+    <div class="container footer__base">
+      <p>© 2026 FitCalc. Os resultados são estimativas e não substituem a orientação de um profissional de saúde.</p>
+    </div>
+  </footer>
+
+  <script src="js/formulas.js"></script>
+  <script src="js/rm.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Água por Dia: Quanto Você Deve Beber | FitCalc</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-32x32.png" type="image/png">
+  <meta name="description" content="Descubra quantos litros de água você deve beber por dia de acordo com seu peso, tempo de treino e clima. Calculadora gratuita e fácil de usar.">
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap)" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Fit<span>Calc</span></a>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#calculadoras" aria-current="true">Calculadoras</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Você está aqui">
+      <a href="index.html">Início</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Água por dia</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Calculadora de Água</h1>
+      <p>Veja quantos litros de água beber por dia, considerando seu peso, seu treino e o clima.</p>
+    </section>
+
+    <section class="calc card card--wide">
+      <form id="form-agua" class="form" novalidate>
+        <div class="form__row form__row--2">
+          <div class="field">
+            <label for="peso">Peso (kg)</label>
+            <input type="number" id="peso" inputmode="decimal" min="30" max="300" step="0.1" placeholder="Ex: 75" required>
+          </div>
+          <div class="field">
+            <label for="treino">Minutos de treino por dia</label>
+            <input type="number" id="treino" inputmode="numeric" min="0" max="300" step="5" value="60" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="clima">Clima</label>
+          <select id="clima" required>
+            <option value="1">Frio</option>
+            <option value="1.05" selected>Temperado</option>
+            <option value="1.15">Quente</option>
+            <option value="1.25">Muito quente</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn">Calcular água</button>
+      </form>
+
+      <p id="erro" class="error" role="alert"></p>
+
+      <div id="resultado" class="result" aria-live="polite" hidden>
+        <p class="result__label">Sua meta diária</p>
+        <p class="result__value"><span id="litros"></span> <small>litros</small></p>
+        <p class="result__note">Equivale a cerca de <strong id="copos"></strong> copos de 250 ml</p>
+
+        <div class="water">
+          <div class="water__vaso">
+            <span class="water__nivel" id="agua-nivel"></span>
+          </div>
+          <ul class="water__lista">
+            <li><span>Para o corpo funcionar</span><strong id="parte-base"></strong></li>
+            <li><span>Para o treino</span><strong id="parte-treino"></strong></li>
+            <li><span>Ajuste do clima</span><strong id="parte-clima"></strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <h2>Quanta água devo beber por dia?</h2>
+      <p>A recomendação mais conhecida é de 35 ml de água por quilo de peso. Uma pessoa de 75 kg chega a cerca de 2,6 litros por dia sem contar o treino. Quem treina e mora numa região quente precisa de mais.</p>
+      <p>Não existe um número único que sirva para todo mundo. Suor, temperatura, alimentação e até o uso de suplementos mudam essa conta. É por isso que a calculadora ajusta o valor ao seu peso, ao tempo de treino e ao clima.</p>
+
+      <h2>Como calcular quanto beber</h2>
+      <p>Partimos de <strong>35 ml por quilo</strong> de peso. Depois somamos a reposição do treino, que fica em torno de 600 ml por hora de exercício, e aplicamos o fator do clima. Em dias muito quentes, o corpo perde mais líquido e a meta sobe.</p>
+
+      <h2>Como saber se estou bebendo o suficiente?</h2>
+      <p>O jeito mais simples é olhar a urina: se ela estiver clara, quase transparente, o volume de água está bom. Tom escuro indica que você precisa beber mais. Sede forte e dor de cabeça no fim do dia também são sinais comuns de pouca água.</p>
+      <p>Beber tudo de uma vez não resolve. O ideal é distribuir ao longo do dia, com um copo a cada uma ou duas horas, e beber ao longo do treino, sem esperar sentir sede.</p>
+
+      <p><strong>Importante:</strong> são valores estimados. Pessoas com problemas nos rins ou no coração devem seguir a orientação do médico.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__marca">
+        <a href="index.html" class="logo">Fit<span>Calc</span></a>
+        <p>Calculadoras fitness gratuitas para você treinar com números na mão.</p>
+      </div>
+      <nav class="footer__links" aria-label="Links do rodapé">
+        <a href="index.html">Início</a>
+        <a href="index.html#calculadoras">Calculadoras</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+      </nav>
+    </div>
+    <div class="container footer__base">
+      <p>© 2026 FitCalc. Os resultados são estimativas e não substituem a orientação de um profissional de saúde.</p>
+    </div>
+  </footer>
+
+  <script src="js/formulas.js"></script>
+  <script src="js/agua.js"></script>
+
+</body>
+</html>

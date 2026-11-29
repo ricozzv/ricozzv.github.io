@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Macros: Proteína, Carboidrato e Gordura | FitCalc</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-32x32.png" type="image/png">
+  <meta name="description" content="Calcule quantos gramas de proteína, carboidrato e gordura comer por dia para emagrecer, manter ou ganhar massa muscular. Grátis e em segundos.">
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap)" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Fit<span>Calc</span></a>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#calculadoras" aria-current="true">Calculadoras</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Você está aqui">
+      <a href="index.html">Início</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Macronutrientes</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Calculadora de Macros</h1>
+      <p>Descubra quantos gramas de proteína, carboidrato e gordura comer por dia para o seu objetivo.</p>
+    </section>
+
+    <section class="calc card card--wide">
+      <form id="form-macros" class="form" novalidate>
+        <fieldset class="field">
+          <legend>Sexo</legend>
+          <div class="segmented">
+            <input type="radio" id="sexo-m" name="sexo" value="m" checked>
+            <label for="sexo-m">Masculino</label>
+            <input type="radio" id="sexo-f" name="sexo" value="f">
+            <label for="sexo-f">Feminino</label>
+          </div>
+        </fieldset>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="idade">Idade</label>
+            <input type="number" id="idade" inputmode="numeric" min="15" max="90" placeholder="Ex: 25" required>
+          </div>
+          <div class="field">
+            <label for="peso">Peso (kg)</label>
+            <input type="number" id="peso" inputmode="decimal" min="30" max="300" step="0.1" placeholder="Ex: 75" required>
+          </div>
+          <div class="field">
+            <label for="altura">Altura (cm)</label>
+            <input type="number" id="altura" inputmode="numeric" min="120" max="250" placeholder="Ex: 175" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="atividade">Nível de atividade</label>
+          <select id="atividade" required>
+            <option value="1.2">Sedentário (pouco ou nenhum exercício)</option>
+            <option value="1.375">Leve (treino 1 a 3x por semana)</option>
+            <option value="1.55" selected>Moderado (treino 3 a 5x por semana)</option>
+            <option value="1.725">Intenso (treino 6 a 7x por semana)</option>
+            <option value="1.9">Muito intenso (treino 2x ao dia ou trabalho físico)</option>
+          </select>
+        </div>
+
+        <fieldset class="field">
+          <legend>Objetivo</legend>
+          <div class="segmented segmented--3">
+            <input type="radio" id="obj-perder" name="objetivo" value="perder">
+            <label for="obj-perder">Emagrecer</label>
+            <input type="radio" id="obj-manter" name="objetivo" value="manter" checked>
+            <label for="obj-manter">Manter</label>
+            <input type="radio" id="obj-ganhar" name="objetivo" value="ganhar">
+            <label for="obj-ganhar">Ganhar massa</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn">Calcular macros</button>
+      </form>
+
+      <p id="erro" class="error" role="alert"></p>
+
+      <div id="resultado" class="result" aria-live="polite" hidden>
+        <p class="result__label">Meta diária</p>
+        <p class="result__value"><span id="total-kcal"></span> <small>kcal</small></p>
+
+        <div class="macro-bar" aria-hidden="true">
+          <span class="macro-bar__seg macro-bar__seg--prot" id="barra-prot"></span>
+          <span class="macro-bar__seg macro-bar__seg--carb" id="barra-carb"></span>
+          <span class="macro-bar__seg macro-bar__seg--gord" id="barra-gord"></span>
+        </div>
+
+        <div class="goals">
+          <div class="goal">
+            <span class="goal__name"><i class="dot dot--prot"></i>Proteína</span>
+            <span class="goal__value" id="prot-g"></span>
+            <span class="goal__hint" id="prot-info"></span>
+          </div>
+          <div class="goal">
+            <span class="goal__name"><i class="dot dot--carb"></i>Carboidrato</span>
+            <span class="goal__value" id="carb-g"></span>
+            <span class="goal__hint" id="carb-info"></span>
+          </div>
+          <div class="goal">
+            <span class="goal__name"><i class="dot dot--gord"></i>Gordura</span>
+            <span class="goal__value" id="gord-g"></span>
+            <span class="goal__hint" id="gord-info"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <h2>O que são macronutrientes?</h2>
+      <p>Macronutrientes são os nutrientes que o corpo precisa em grande quantidade: <strong>proteína</strong>, <strong>carboidrato</strong> e <strong>gordura</strong>. Cada grama de proteína ou carboidrato tem cerca de 4 kcal, e cada grama de gordura tem cerca de 9 kcal.</p>
+
+      <h2>Como calculamos seus macros</h2>
+      <p>Primeiro estimamos suas calorias diárias pela fórmula de Mifflin-St Jeor e ajustamos para o seu objetivo. Depois definimos a <strong>proteína</strong> pelo seu peso (mais alta no emagrecimento, para preservar músculo), a <strong>gordura</strong> em cerca de 0,9 g por kg, importante para os hormônios, e o restante das calorias vai para o <strong>carboidrato</strong>, a principal fonte de energia do treino.</p>
+
+      <h2>Quanta proteína comer por dia?</h2>
+      <p>Para quem treina musculação, a recomendação mais comum fica entre 1,6 e 2,2 g de proteína por kg de peso corporal. Se for difícil bater a meta só com comida, o whey protein é uma forma prática de complementar.</p>
+
+      <p><strong>Importante:</strong> os valores são estimativas. Para um plano individual, procure um nutricionista.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__marca">
+        <a href="index.html" class="logo">Fit<span>Calc</span></a>
+        <p>Calculadoras fitness gratuitas para você treinar com números na mão.</p>
+      </div>
+      <nav class="footer__links" aria-label="Links do rodapé">
+        <a href="index.html">Início</a>
+        <a href="index.html#calculadoras">Calculadoras</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+      </nav>
+    </div>
+    <div class="container footer__base">
+      <p>© 2026 FitCalc. Os resultados são estimativas e não substituem a orientação de um profissional de saúde.</p>
+    </div>
+  </footer>
+
+
+  <script src="js/formulas.js"></script>
+  <script src="js/macros.js"></script>
+
+</body>
+</html>
