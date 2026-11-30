@@ -680,3 +680,15 @@ img, svg, table { max-width: 100%; }
   .goal { padding: 12px 6px; }
   .goal__value { font-size: .95rem; }
 }
+
+/* ===== Guias: centraliza a última linha ===== */
+.features__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 32px;
+}
+.features__grid > * {
+  flex: 0 1 240px;
+  text-align: center;
+}
