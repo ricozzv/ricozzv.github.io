@@ -552,7 +552,7 @@ fieldset.field legend {
 .result__value, .goal__value, .table td { overflow-wrap: normal; }
 
 /* ===== Nada passa da tela ===== */
-html, body { overflow-x: hidden; width: 100%; }
+html, body { overflow-x: hidden; }
 img, svg, table { max-width: 100%; }
 .water__lista li { flex-wrap: wrap; }
 
@@ -566,11 +566,20 @@ img, svg, table { max-width: 100%; }
     letter-spacing: 0;
     white-space: nowrap;
   }
-  .container { padding: 0 14px; }
-  .card { padding: 16px; }
+
+  .container { width: 100%; max-width: 100%; padding: 0 14px; }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+    margin: 0 auto;
+  }
+
   .hero { padding: 40px 0 20px; }
   .hero h1 { font-size: 1.6rem; }
   .hero p { font-size: .95rem; }
+
   .form__row { grid-template-columns: minmax(0, 1fr); }
   .form__row--2 { grid-template-columns: minmax(0, 1fr); }
   .segmented { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -581,3 +590,4 @@ img, svg, table { max-width: 100%; }
   .water { flex-direction: column; }
   .water__lista li { flex-direction: column; gap: 2px; }
 }
+
