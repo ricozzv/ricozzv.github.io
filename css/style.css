@@ -574,3 +574,23 @@ img, svg, table { max-width: 100%; }
 
 /* ===== Diagnóstico: destaca o que passa da tela ===== */
 * { outline: 1px solid rgba(255, 0, 0, 0.35); }
+
+/* ===== Travas de largura ===== */
+.container { max-width: 100%; }
+.form, .form__row, .field, .fieldset { min-width: 0; }
+.field input, .field select { width: 100%; min-width: 0; }
+.form__row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.goals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.macro-bar { max-width: 100%; }
+.water, .water__lista { min-width: 0; }
+.result__value { word-break: break-word; }
+
+@media (max-width: 600px) {
+  .form__row { grid-template-columns: minmax(0, 1fr); }
+  .form__row--2 { grid-template-columns: minmax(0, 1fr); }
+  .segmented { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .segmented--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .container { padding: 0 16px; }
+  .water { flex-direction: column; }
+  .water__lista li { flex-direction: column; gap: 2px; }
+}
