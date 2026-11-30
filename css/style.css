@@ -565,3 +565,9 @@ img, svg { max-width: 100%; }
   .segmented { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .segmented--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ===== Nada passa da largura da tela ===== */
+html, body { overflow-x: hidden; }
+body { max-width: 100%; }
+img, svg, table { max-width: 100%; }
+.water__lista li { flex-wrap: wrap; }
