@@ -591,3 +591,39 @@ img, svg, table { max-width: 100%; }
   .water__lista li { flex-direction: column; gap: 2px; }
 }
 
+/* ===== Centralização forçada no celular ===== */
+@media (max-width: 768px) {
+  html, body { overflow-x: hidden; margin: 0; padding: 0; }
+
+  .container,
+  .header__inner,
+  .footer__inner,
+  .footer__base {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .card,
+  .card--wide {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .hero, .content, .tools, .features {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .tools__grid, .features__grid, .goals {
+    width: 100%;
+    max-width: 100%;
+  }
+}
