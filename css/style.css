@@ -572,9 +572,6 @@ body { max-width: 100%; }
 img, svg, table { max-width: 100%; }
 .water__lista li { flex-wrap: wrap; }
 
-/* ===== Diagnóstico: destaca o que passa da tela ===== */
-* { outline: 1px solid rgba(255, 0, 0, 0.35); }
-
 /* ===== Travas de largura ===== */
 .container { max-width: 100%; }
 .form, .form__row, .field, .fieldset { min-width: 0; }
@@ -593,4 +590,40 @@ img, svg, table { max-width: 100%; }
   .container { padding: 0 16px; }
   .water { flex-direction: column; }
   .water__lista li { flex-direction: column; gap: 2px; }
+}
+
+/* ===== Correção do deslocamento lateral no celular ===== */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 16px;
+  margin: 0 auto;
+}
+
+.header__inner {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .container { padding: 0 14px; }
+  .hero h1 { font-size: 1.7rem; }
+  .hero--home h1 { font-size: 1.9rem; }
+  .logo { font-size: 1.1rem; }
+  .nav { gap: 12px; }
+  .nav a { font-size: .8rem; letter-spacing: .04em; }
+  .card { max-width: 100%; padding: 16px; border-radius: 12px; }
+  .form__row { grid-template-columns: minmax(0, 1fr); }
+  .segmented { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .segmented--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .goals { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .goal { padding: 12px 6px; }
+  .goal__value { font-size: .95rem; }
+  .field input, .field select { max-width: 100%; }
 }
