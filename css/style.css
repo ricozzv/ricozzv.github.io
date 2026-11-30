@@ -631,3 +631,43 @@ img, svg, table { max-width: 100%; }
     max-width: 100%;
   }
 }
+
+/* ===== Trava de largura dentro do card ===== */
+.card * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.form,
+.form__row,
+.field,
+.segmented,
+.segmented--3 {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.field input,
+.field select,
+.btn {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .segmented label,
+  .segmented--3 label {
+    font-size: .8rem;
+    padding: 10px 4px;
+  }
+  .field input,
+  .field select,
+  .btn {
+    font-size: .95rem;
+    padding: 12px 10px;
+  }
+  .goal { padding: 12px 6px; }
+  .goal__value { font-size: .95rem; }
+}
