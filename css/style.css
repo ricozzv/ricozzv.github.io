@@ -593,23 +593,7 @@ img, svg, table { max-width: 100%; }
 }
 
 /* ===== Correção do deslocamento lateral no celular ===== */
-html, body {
-  overflow-x: hidden;
-  width: 100%;
-  max-width: 100%;
-}
-
-.container {
-  width: 100%;
-  max-width: 100%;
-  padding: 0 16px;
-  margin: 0 auto;
-}
-
-.header__inner {
-  width: 100%;
-  max-width: 100%;
-}
+html, body { overflow-x: hidden; width: 100%; }
 
 @media (max-width: 600px) {
   .container { padding: 0 14px; }
@@ -626,4 +610,21 @@ html, body {
   .goal { padding: 12px 6px; }
   .goal__value { font-size: .95rem; }
   .field input, .field select { max-width: 100%; }
+}
+
+/* ===== Header no celular ===== */
+@media (max-width: 600px) {
+  .header__inner { height: 56px; gap: 8px; }
+  .logo { font-size: 1.05rem; white-space: nowrap; }
+  .nav { gap: 10px; flex-shrink: 0; }
+  .nav a {
+    font-size: .68rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .container { padding: 0 14px; }
+  .card { padding: 16px; }
+  .hero { padding: 40px 0 20px; }
+  .hero h1 { font-size: 1.6rem; }
+  .hero p { font-size: .95rem; }
 }
