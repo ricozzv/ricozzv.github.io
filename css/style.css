@@ -249,6 +249,10 @@ html { scroll-behavior: smooth; }
 /* ===== Formulários avançados ===== */
 .card--wide { max-width: 620px; }
 
+@media (max-width: 768px) {
+  .card--wide { max-width: 100%; width: 100%; }
+}
+
 .form__row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
