@@ -271,6 +271,7 @@ fieldset.field legend {
 
 /* Botões de escolha (sexo) */
 .segmented {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
@@ -278,8 +279,19 @@ fieldset.field legend {
   background: var(--cor-fundo);
   border: 1px solid var(--cor-borda);
   border-radius: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
-.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
 .segmented label {
   text-align: center;
   padding: 10px;
