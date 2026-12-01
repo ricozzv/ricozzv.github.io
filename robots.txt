@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: [ricozzv.github.io](https://ricozzv.github.io/site-fitness/sitemap.xml)
