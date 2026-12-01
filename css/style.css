@@ -692,3 +692,11 @@ img, svg, table { max-width: 100%; }
   flex: 0 1 240px;
   text-align: center;
 }
+
+/* ===== Guias: links ===== */
+.result__link {
+  margin: 20px 0 0;
+  font-size: .9rem;
+  color: var(--cor-texto-suave);
+}
+.result__link a { color: var(--cor-dourado); text-decoration: underline; text-underline-offset: 3px; }
