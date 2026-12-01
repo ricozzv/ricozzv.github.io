@@ -715,28 +715,34 @@ img, svg, table { max-width: 100%; }
 .footer__links { padding-bottom: 4px; }
 .footer__inner { padding-bottom: 24px; }
 
-/* ===== Rodapé centralizado no celular ===== */
+/* ===== Rodapé no celular ===== */
 @media (max-width: 600px) {
   .footer__inner {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 20px;
-    padding-bottom: 24px;
+    gap: 16px;
+    padding-bottom: 20px;
   }
   .footer__marca {
     max-width: 100%;
     text-align: center;
   }
-  .footer__marca .logo { display: inline-block; margin-bottom: 6px; }
+  .footer__marca .logo { display: inline-block; margin-bottom: 4px; }
   .footer__marca p { margin: 0; }
+
   .footer__links {
     text-align: center;
     align-items: center;
-    padding-bottom: 4px;
+    gap: 6px;
+    padding-bottom: 0;
   }
+  .footer__links a { font-size: .85rem; }
+
   .footer__base {
-    margin-top: 12px;
-    padding-top: 14px;
+    margin-top: 4px;
+    padding-top: 12px;
   }
+  .footer__base p { font-size: .75rem; line-height: 1.5; }
 }
+
