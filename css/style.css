@@ -706,3 +706,16 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+
+/* ===== Grades no celular ===== */
+@media (max-width: 600px) {
+  .tools__grid,
+  .features__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* ===== Espaço no rodapé ===== */
+.footer__base { margin-top: 24px; }
+.footer__links { padding-bottom: 8px; }
