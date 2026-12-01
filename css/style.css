@@ -700,3 +700,9 @@ img, svg, table { max-width: 100%; }
   color: var(--cor-texto-suave);
 }
 .result__link a { color: var(--cor-dourado); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== Impede o navegador de ajustar o zoom sozinho ===== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
