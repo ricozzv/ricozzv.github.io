@@ -701,12 +701,6 @@ img, svg, table { max-width: 100%; }
 }
 .result__link a { color: var(--cor-dourado); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ===== Impede o navegador de ajustar o zoom sozinho ===== */
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
 /* ===== Grades no celular ===== */
 @media (max-width: 600px) {
   .tools__grid,
@@ -721,10 +715,28 @@ html {
 .footer__links { padding-bottom: 4px; }
 .footer__inner { padding-bottom: 24px; }
 
-/* ===== Rodapé alinhado no celular ===== */
+/* ===== Rodapé centralizado no celular ===== */
 @media (max-width: 600px) {
-  .footer__inner { align-items: stretch; }
-  .footer__marca { max-width: 100%; text-align: left; }
+  .footer__inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding-bottom: 24px;
+  }
+  .footer__marca {
+    max-width: 100%;
+    text-align: center;
+  }
   .footer__marca .logo { display: inline-block; margin-bottom: 6px; }
   .footer__marca p { margin: 0; }
+  .footer__links {
+    text-align: center;
+    align-items: center;
+    padding-bottom: 4px;
+  }
+  .footer__base {
+    margin-top: 12px;
+    padding-top: 14px;
+  }
 }
