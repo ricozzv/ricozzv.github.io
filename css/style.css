@@ -717,5 +717,14 @@ html {
 }
 
 /* ===== Espaço no rodapé ===== */
-.footer__base { margin-top: 24px; }
-.footer__links { padding-bottom: 8px; }
+.footer__base { margin-top: 12px; padding-top: 14px; }
+.footer__links { padding-bottom: 4px; }
+.footer__inner { padding-bottom: 24px; }
+
+/* ===== Rodapé alinhado no celular ===== */
+@media (max-width: 600px) {
+  .footer__inner { align-items: stretch; }
+  .footer__marca { max-width: 100%; text-align: left; }
+  .footer__marca .logo { display: inline-block; margin-bottom: 6px; }
+  .footer__marca p { margin: 0; }
+}
