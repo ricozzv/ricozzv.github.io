@@ -686,10 +686,10 @@ img, svg, table { max-width: 100%; }
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 40px 32px;
+  gap: 32px 28px;
 }
 .features__grid > * {
-  flex: 0 1 240px;
+  flex: 0 1 260px;
   text-align: center;
 }
 
@@ -705,8 +705,11 @@ img, svg, table { max-width: 100%; }
 @media (max-width: 600px) {
   .tools__grid,
   .features__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    display: block;
+  }
+  .tool-card,
+  .feature {
+    margin-bottom: 16px;
   }
 }
 
@@ -756,4 +759,5 @@ img, svg, table { max-width: 100%; }
 .tools__grid > .tool-card {
   flex: 0 1 280px;
 }
+
 
