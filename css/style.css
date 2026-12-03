@@ -778,3 +778,22 @@ img, svg, table { max-width: 100%; }
     font-size: .8rem;
   }
 }
+
+/* ===== Por que usar a FitCalc no celular ===== */
+@media (max-width: 600px) {
+  .features__grid {
+    display: block;
+  }
+  .feature {
+    margin-bottom: 22px;
+  }
+  .feature h3 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .feature p {
+    font-size: .9rem;
+    margin: 0 auto;
+    max-width: 300px;
+  }
+}
