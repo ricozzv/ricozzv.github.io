@@ -760,38 +760,21 @@ img, svg, table { max-width: 100%; }
   flex: 0 1 280px;
 }
 
-/* ===== Guias no celular: duas colunas ===== */
+/* ===== Guias e FitCalc no celular ===== */
 @media (max-width: 600px) {
-  .features__grid {
+  #artigos .features__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px 12px;
   }
-  .feature {
-    margin-bottom: 0;
-  }
-  .feature h3 {
-    font-size: .95rem;
-    line-height: 1.3;
-  }
-  .feature p {
-    font-size: .8rem;
-  }
-}
+  #artigos .feature { margin-bottom: 0; }
+  #artigos .feature h3 { font-size: .95rem; line-height: 1.3; }
+  #artigos .feature p { font-size: .8rem; }
 
-/* ===== Por que usar a FitCalc no celular ===== */
-@media (max-width: 600px) {
-  .features__grid { 
-    display: block !important; }
-
-  .feature {
-    margin-bottom: 22px;
-  }
-  .feature h3 {
-    font-size: 1.05rem;
-    margin-bottom: 6px;
-  }
-  .feature p {
+  .features:not(#artigos) .features__grid { display: block; }
+  .features:not(#artigos) .feature { margin-bottom: 22px; }
+  .features:not(#artigos) .feature h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .features:not(#artigos) .feature p {
     font-size: .9rem;
     margin: 0 auto;
     max-width: 300px;
