@@ -780,3 +780,16 @@ img, svg, table { max-width: 100%; }
     max-width: 300px;
   }
 }
+
+/* ===== Guias: títulos dos temas ===== */
+.guias__tema {
+  text-align: center;
+  font-size: 1.15rem;
+  color: var(--cor-dourado);
+  margin: 48px 0 24px;
+}
+.guias__tema:first-of-type { margin-top: 8px; }
+
+@media (max-width: 600px) {
+  .guias__tema { font-size: 1rem; margin: 32px 0 16px; }
+}
