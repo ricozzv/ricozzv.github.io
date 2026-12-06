@@ -848,3 +848,39 @@ img, svg, table { max-width: 100%; }
 #artigos .guias__tema {
   margin: 40px 0 20px;
 }
+
+/* ===== Guias: grade uniforme ===== */
+#artigos .features__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
+}
+
+#artigos .feature {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 20px 22px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-card);
+  cursor: pointer;
+  transition: border-color .2s, transform .2s;
+}
+
+#artigos .feature:hover {
+  border-color: var(--cor-primaria);
+  transform: translateY(-3px);
+}
+
+#artigos .feature h3 {
+  min-height: 0;
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+#artigos .feature p {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.6;
+}
