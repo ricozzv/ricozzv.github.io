@@ -825,3 +825,26 @@ img, svg, table { max-width: 100%; }
 #artigos .feature p {
   line-height: 1.6;
 }
+
+/* ===== Guias: cards alinhados ===== */
+#artigos .feature {
+  text-align: left;
+  padding: 0;
+}
+
+#artigos .feature h3 {
+  min-height: 2.7em;
+  margin-bottom: 8px;
+}
+
+#artigos .feature p {
+  margin: 0;
+}
+
+#artigos .features__grid {
+  margin-bottom: 8px;
+}
+
+#artigos .guias__tema {
+  margin: 40px 0 20px;
+}
